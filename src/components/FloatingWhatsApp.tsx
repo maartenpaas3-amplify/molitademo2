@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { MessageCircle, X } from 'lucide-react';
-import { WHATSAPP_URL } from '../config';
+import { MessageCircle, Phone, X } from 'lucide-react';
+import { WHATSAPP_URL, PHONE_LINK, PHONE_NUMBER } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ui } from '../i18n/content';
 
@@ -97,6 +97,16 @@ export const FloatingWhatsApp: React.FC = () => {
           </button>
         </div>
       )}
+
+      {/* Swiss phone button (next to WhatsApp) */}
+      <a
+        href={PHONE_LINK}
+        aria-label={PHONE_NUMBER}
+        title={PHONE_NUMBER}
+        className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-purple-700 shadow-lg hover:shadow-xl hover:scale-110 active:scale-95 transition-all duration-300 border border-purple-200 shrink-0"
+      >
+        <Phone className="w-5 h-5" />
+      </a>
 
       {/* Floating WhatsApp Action Button with Molita Brand Violet/Indigo Halo & Border */}
       <a

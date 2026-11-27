@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Logo } from './Logo';
-import { PhoneCall, MessageCircle, Menu, X, Sparkles, Instagram, Facebook, Linkedin } from 'lucide-react';
+import { Phone, PhoneCall, MessageCircle, Menu, X, Sparkles, Instagram, Facebook, Linkedin } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ui } from '../i18n/content';
 import { LanguageSelector } from './LanguageSelector';
-import { WHATSAPP_URL } from '../config';
+import { WHATSAPP_URL, PHONE_NUMBER, PHONE_LINK } from '../config';
 
 interface HeaderProps {
   onOpenCallback: (productId?: string) => void;
@@ -154,6 +154,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCallback, onNavigateTo }) 
               <span>{t.header.whatsappButton}</span>
             </a>
 
+            {/* Swiss phone number (next to WhatsApp) */}
+            <a
+              href={PHONE_LINK}
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-full bg-white text-stone-700 border border-stone-200 text-xs font-semibold hover:bg-stone-50 hover:border-stone-300 hover:text-stone-900 transition-all duration-200 shadow-2xs"
+              title={PHONE_NUMBER}
+              aria-label={PHONE_NUMBER}
+            >
+              <Phone className="w-4 h-4 text-purple-700" />
+              <span className="hidden xl:inline whitespace-nowrap">{PHONE_NUMBER}</span>
+            </a>
+
             {/* Phone Callback CTA Button */}
             <button
               onClick={() => onOpenCallback()}
@@ -236,6 +247,26 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCallback, onNavigateTo }) 
                   {t.header.mobile.story}
                 </button>
               </nav>
+            </div>
+
+            {/* Direct contact: WhatsApp + Swiss phone */}
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-semibold"
+              >
+                <MessageCircle className="w-4 h-4 fill-emerald-600 text-emerald-600" />
+                {t.header.whatsappButton}
+              </a>
+              <a
+                href={PHONE_LINK}
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white text-stone-800 border border-stone-200 text-xs font-semibold"
+              >
+                <Phone className="w-4 h-4 text-purple-700" />
+                {PHONE_NUMBER}
+              </a>
             </div>
 
             {/* Action Button (Call Request) */}

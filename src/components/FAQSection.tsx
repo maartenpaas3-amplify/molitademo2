@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ui } from '../i18n/content';
-import { WHATSAPP_URL } from '../config';
+import { WHATSAPP_URL, PHONE_LINK, PHONE_NUMBER } from '../config';
 
 interface FAQSectionProps {
   onOpenCallback?: () => void;
@@ -166,6 +166,13 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenCallback }) => {
           >
             <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
             WhatsApp
+          </a>
+          <a
+            href={PHONE_LINK}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-stone-800 border border-stone-200 text-xs font-semibold hover:bg-stone-50 transition-colors shadow-2xs"
+          >
+            <PhoneCall className="w-3.5 h-3.5 text-purple-700" />
+            {PHONE_NUMBER}
           </a>
           {onOpenCallback && (
             <button
