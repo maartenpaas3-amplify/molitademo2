@@ -1,7 +1,7 @@
 import React from 'react';
 import { Logo } from './Logo';
-import { PhoneCall, MessageCircle, Mail, MapPin, ShieldCheck, Instagram, Facebook, Linkedin } from 'lucide-react';
-import { PHONE_NUMBER, PHONE_LINK, WHATSAPP_DISPLAY, WHATSAPP_URL, CONTACT_EMAIL } from '../config';
+import { MessageCircle, Mail, MapPin, ShieldCheck, Instagram, Facebook, Linkedin } from 'lucide-react';
+import { WHATSAPP_DISPLAY, WHATSAPP_URL, CONTACT_EMAIL } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ui } from '../i18n/content';
 
@@ -102,12 +102,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateTo, onOpenCallback }) 
               <span><strong>{m.swissLabel}</strong> Rue du Rhône 42, 1204 Genève</span>
             </div>
             <div className="flex items-center gap-2 pt-1">
-              <PhoneCall className="w-4 h-4 text-emerald-400 shrink-0" />
-              <a href={PHONE_LINK} className="hover:text-white transition-colors">
-                {PHONE_NUMBER}
-              </a>
-            </div>
-            <div className="flex items-center gap-2">
               <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0 fill-[#25D366]/20" />
               <a
                 href={WHATSAPP_URL}
