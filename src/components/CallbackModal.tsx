@@ -293,7 +293,7 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({
                   <input
                     type="tel"
                     required
-                    placeholder="+41 79 ..."
+                    placeholder="+212 6 ..."
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:ring-2 focus:ring-purple-500"

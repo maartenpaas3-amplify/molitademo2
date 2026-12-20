@@ -1,7 +1,7 @@
 import React from 'react';
 import { Logo } from './Logo';
-import { MessageCircle, Mail, MapPin, ShieldCheck, Instagram, Facebook, Linkedin } from 'lucide-react';
-import { WHATSAPP_DISPLAY, WHATSAPP_URL, CONTACT_EMAIL } from '../config';
+import { MessageCircle, MapPin, ShieldCheck, Instagram, Facebook, Linkedin } from 'lucide-react';
+import { WHATSAPP_DISPLAY, WHATSAPP_URL } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ui } from '../i18n/content';
 
@@ -111,12 +111,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateTo, onOpenCallback }) 
               >
                 <span>{t.contact.whatsappLabel}</span>
                 <span className="font-medium">{WHATSAPP_DISPLAY}</span>
-              </a>
-            </div>
-            <div className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-              <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white transition-colors">
-                {CONTACT_EMAIL}
               </a>
             </div>
           </div>

@@ -4,10 +4,10 @@
  */
 
 // International format without '+' or spaces (e.g., 41791234567)
-export const WHATSAPP_NUMBER = '212676012482';
+export const WHATSAPP_NUMBER = '212702900877';
 
 // Human-readable format for display
-export const WHATSAPP_DISPLAY = '+212 6 76 01 24 82';
+export const WHATSAPP_DISPLAY = '+212 7 02 90 08 77';
 
 // Direct WhatsApp URL
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
