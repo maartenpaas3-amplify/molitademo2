@@ -99,7 +99,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateTo, onOpenCallback }) 
           <div className="space-y-2.5 text-xs text-stone-400">
             <div className="flex items-start gap-2">
               <MapPin className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
-              <span><strong>{m.swissLabel}</strong> Rue du Rhône 42, 1204 Genève</span>
+              <span><strong>{m.swissLabel}</strong> Chemin des Lentillières 22, 1023 Crissier</span>
             </div>
             <div className="flex items-center gap-2 pt-1">
               <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0 fill-[#25D366]/20" />
