@@ -1,7 +1,7 @@
 import React from 'react';
 import { Logo } from './Logo';
 import { MessageCircle, MapPin, ShieldCheck, Instagram, Facebook, Linkedin } from 'lucide-react';
-import { WHATSAPP_DISPLAY, WHATSAPP_URL } from '../config';
+import { SHOW_WHATSAPP, WHATSAPP_DISPLAY, WHATSAPP_URL } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ui } from '../i18n/content';
 
@@ -101,18 +101,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateTo, onOpenCallback }) 
               <MapPin className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
               <span><strong>{m.swissLabel}</strong> Chemin des Lentillières 22, 1023 Crissier</span>
             </div>
-            <div className="flex items-center gap-2 pt-1">
-              <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0 fill-[#25D366]/20" />
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#25D366] transition-colors flex items-center gap-1.5"
-              >
-                <span>{t.contact.whatsappLabel}</span>
-                <span className="font-medium">{WHATSAPP_DISPLAY}</span>
-              </a>
-            </div>
+            {SHOW_WHATSAPP && (
+              <div className="flex items-center gap-2 pt-1">
+                <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0 fill-[#25D366]/20" />
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#25D366] transition-colors flex items-center gap-1.5"
+                >
+                  <span>{t.contact.whatsappLabel}</span>
+                  <span className="font-medium">{WHATSAPP_DISPLAY}</span>
+                </a>
+              </div>
+            )}
           </div>
         </div>
 

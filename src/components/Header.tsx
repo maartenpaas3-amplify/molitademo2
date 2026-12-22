@@ -4,7 +4,7 @@ import { PhoneCall, MessageCircle, Menu, X, Sparkles, Instagram, Facebook, Linke
 import { useLanguage } from '../i18n/LanguageContext';
 import { ui } from '../i18n/content';
 import { LanguageSelector } from './LanguageSelector';
-import { WHATSAPP_URL } from '../config';
+import { SHOW_WHATSAPP, WHATSAPP_URL } from '../config';
 
 interface HeaderProps {
   onOpenCallback: (productId?: string) => void;
@@ -142,17 +142,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCallback, onNavigateTo }) 
             <LanguageSelector variant="header" />
 
             {/* WhatsApp Direct Contact Button */}
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-semibold hover:bg-emerald-100 hover:border-emerald-300 hover:text-emerald-800 transition-all duration-200 shadow-2xs group"
-              title={t.header.whatsappAria}
-              aria-label={t.header.whatsappAria}
-            >
-              <MessageCircle className="w-4 h-4 fill-emerald-600 text-emerald-600 group-hover:scale-110 transition-transform" />
-              <span>{t.header.whatsappButton}</span>
-            </a>
+            {SHOW_WHATSAPP && (
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-semibold hover:bg-emerald-100 hover:border-emerald-300 hover:text-emerald-800 transition-all duration-200 shadow-2xs group"
+                title={t.header.whatsappAria}
+                aria-label={t.header.whatsappAria}
+              >
+                <MessageCircle className="w-4 h-4 fill-emerald-600 text-emerald-600 group-hover:scale-110 transition-transform" />
+                <span>{t.header.whatsappButton}</span>
+              </a>
+            )}
 
             {/* Phone Callback CTA Button */}
             <button
@@ -239,17 +241,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCallback, onNavigateTo }) 
             </div>
 
             {/* Direct contact: WhatsApp */}
-            <div className="grid grid-cols-1 gap-2">
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-semibold"
-              >
-                <MessageCircle className="w-4 h-4 fill-emerald-600 text-emerald-600" />
-                {t.header.whatsappButton}
-              </a>
-            </div>
+            {SHOW_WHATSAPP && (
+              <div className="grid grid-cols-1 gap-2">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-semibold"
+                >
+                  <MessageCircle className="w-4 h-4 fill-emerald-600 text-emerald-600" />
+                  {t.header.whatsappButton}
+                </a>
+              </div>
+            )}
 
             {/* Action Button (Call Request) */}
             <div className="pt-1">

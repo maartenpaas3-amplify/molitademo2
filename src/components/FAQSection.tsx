@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ui } from '../i18n/content';
-import { WHATSAPP_URL } from '../config';
+import { SHOW_WHATSAPP, WHATSAPP_URL } from '../config';
 
 interface FAQSectionProps {
   onOpenCallback?: () => void;
@@ -158,15 +158,17 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenCallback }) => {
           </p>
         </div>
         <div className="flex items-center gap-3 shrink-0 relative z-10">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-semibold hover:bg-emerald-600 transition-colors shadow-2xs hover:scale-105 active:scale-95 duration-200"
-          >
-            <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
-            WhatsApp
-          </a>
+          {SHOW_WHATSAPP && (
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-semibold hover:bg-emerald-600 transition-colors shadow-2xs hover:scale-105 active:scale-95 duration-200"
+            >
+              <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
+              WhatsApp
+            </a>
+          )}
           {onOpenCallback && (
             <button
               type="button"

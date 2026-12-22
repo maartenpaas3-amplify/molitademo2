@@ -16,6 +16,7 @@ import { FAQSection } from './components/FAQSection';
 import { Footer } from './components/Footer';
 import { CallbackModal } from './components/CallbackModal';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { SHOW_WHATSAPP } from './config';
 import { Product } from './types';
 import { LanguageProvider } from './i18n/LanguageContext';
 
@@ -111,7 +112,7 @@ export default function App() {
         />
 
         {/* Sticky Floating WhatsApp Contact Button */}
-        <FloatingWhatsApp />
+        {SHOW_WHATSAPP && <FloatingWhatsApp />}
       </div>
     </LanguageProvider>
   );
